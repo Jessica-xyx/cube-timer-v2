@@ -16,6 +16,39 @@
             -webkit-overflow-scrolling: touch;
         }
 
+        /* 全局自定义滚动条美化 - 适配所有容器 */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* 兼容性 class */
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.12) rgba(255, 255, 255, 0.02);
+        }
+
+        /* 隐藏原生滚动条但保留功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         .fixed-bg {
             position: fixed; inset: 0; z-index: -2;
             background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
@@ -69,6 +102,7 @@
             display: flex; flex-direction: column; padding: 100px 25px 40px 25px; gap: 20px;
             transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             border-left: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-y: auto;
         }
         .side-nav.active { right: 0; }
 
@@ -76,7 +110,7 @@
             width: 100%; height: 50px; border-radius: 25px;
             background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.2);
             color: white; font-family: "Georgia", serif; font-size: 13px; font-weight: bold;
-            cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         .nav-btn-v1:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
 
@@ -87,13 +121,13 @@
             font-variant-numeric: tabular-nums;
         }
 
-        /* 魔方艺术风格恢复 */
+        /* 魔方艺术风格 */
         .scene { width: var(--size); height: var(--size); perspective: 1000px; margin: 20px 0; cursor: grab; }
         .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
 
         .face { 
             position: absolute; width: var(--size); height: var(--size); 
-            border-radius: 35px; /* 恢复 35px */
+            border-radius: 35px;
             display: flex; align-items: center; justify-content: center; 
             backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
             border: 1.5px solid rgba(255, 255, 255, 0.4);
@@ -101,7 +135,6 @@
             backface-visibility: hidden;
         }
         
-        /* 面片配色恢复 */
         .f-front  { transform: rotateY(0deg) translateZ(110px); background: radial-gradient(circle at 20% 20%, #ffc8dd, #ffafcc 60%, #bde0fe); } 
         .f-back   { transform: rotateY(180deg) translateZ(110px); background: radial-gradient(circle at 70% 30%, #cdb4db, #bde0fe 50%, #a2d2ff); } 
         .f-right  { transform: rotateY(90deg) translateZ(110px); background: radial-gradient(circle at 30% 80%, #48cae4, #0077b6 70%, #023e8a); } 
@@ -113,14 +146,12 @@
         #big-num { font-size: 58px; font-weight: 200; font-family: "Georgia", serif; color: rgba(255,255,255,0.9); line-height: 1; }
         #unit { font-size: 11px; font-weight: 400; opacity: 0.5; letter-spacing: 2px; text-transform: uppercase; }
 
-        /* 标签环样式恢复 */
         .label-ring span { 
             position: absolute; font-family: "Georgia", serif; font-style: italic;
             font-size: 10px; font-weight: 800; opacity: 0.6; color: #fff; text-transform: uppercase; 
             -webkit-font-smoothing: antialiased;
         }
 
-        /* 按钮组恢复 */
         .controls { 
             display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; 
             margin-top: 50px; width: 100%; max-width: 450px;
@@ -139,7 +170,6 @@
         #main-btn { color: #B7E4C7; border-color: rgba(183, 228, 199, 0.4); }
         #random-btn { color: #a29bfe; border-color: rgba(162, 155, 254, 0.4); }
 
-        /* 模态框样式修复 */
         .modal-v1 {
             position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
             z-index: 5000; backdrop-filter: blur(15px);
@@ -152,16 +182,11 @@
         }
         .close-x { position: absolute; top: 20px; right: 20px; font-size: 24px; color: rgba(255,255,255,0.5); cursor: pointer; }
 
-        /* 配置项样式恢复 */
         .face-config-v1 {
             margin-bottom: 20px; padding: 18px; border-radius: 15px;
             background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .face-config-v1 h3 { font-family: "Georgia", serif; color: white; margin-bottom: 12px; font-size: 16px; }
-        .face-config-v1 select, .face-config-v1 input {
-            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255,255,255,0.2);
-            color: white; padding: 8px 12px; border-radius: 8px; font-size: 13px; outline: none;
-        }
 
         @media (max-width: 480px) {
             #timer-display { font-size: 4rem; }
@@ -182,7 +207,6 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/index.css">
 </head>
 <body>
     <div class="fixed-bg"></div>

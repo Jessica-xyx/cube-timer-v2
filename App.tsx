@@ -94,7 +94,6 @@ const MainLayout: React.FC = () => {
     <>
       <Starfield unlockedCount={state.unlockedStars} />
 
-      {/* 顶部 Tab 导航 */}
       {!isSkyMode && (
         <nav className="top-tabs">
           <Link to="/" className={`tab-link ${isHubPage ? 'active' : ''}`}>灵感库</Link>
@@ -102,7 +101,6 @@ const MainLayout: React.FC = () => {
         </nav>
       )}
 
-      {/* 侧边栏开关 - 仅在专注页展示更多工具 */}
       {isTimerPage && !isSkyMode && (
         <>
           <button 
@@ -113,22 +111,22 @@ const MainLayout: React.FC = () => {
             <span></span><span></span><span></span>
           </button>
           
-          <div className={`side-nav ${isNavActive ? 'active' : ''}`}>
+          <div className={`side-nav custom-scrollbar ${isNavActive ? 'active' : ''}`}>
             <h3 className="text-white/30 text-[10px] tracking-[0.3em] uppercase mb-4 px-2">Focus Tools</h3>
             <button className="nav-btn-v1" onClick={() => { setIsSkyMode(true); setIsNavActive(false); }}>✨ 观测星空</button>
             <button className="nav-btn-v1" onClick={() => { setShowConfig(true); setIsNavActive(false); }}>🎨 自定义魔方</button>
             <button className="nav-btn-v1" onClick={() => { setShowStats(true); setIsNavActive(false); }}>📊 专注数据</button>
-            <div className="mt-auto pt-4 border-t border-white/10">
-              <p className="text-white/20 text-[9px] text-center italic tracking-widest">Stars: {state.unlockedStars}</p>
+            <div className="mt-auto pt-6 border-t border-white/10 flex flex-col items-center">
+              <p className="text-white/20 text-[9px] text-center italic tracking-widest uppercase">Level Progress</p>
+              <p className="text-white/40 text-[12px] font-serif mt-1">Stars: {state.unlockedStars}</p>
             </div>
           </div>
         </>
       )}
 
-      {/* 星空全屏模式 */}
       {isSkyMode && (
         <button 
-          className="fixed bottom-10 left-1/2 -translate-x-1/2 z-[3000] bg-white text-black px-8 py-3 rounded-full font-cinzel text-xs tracking-widest shadow-2xl hover:scale-110 transition-transform"
+          className="fixed bottom-10 left-1/2 -translate-x-1/2 z-[3000] bg-white text-black px-8 py-3 rounded-full font-serif font-bold text-xs tracking-widest shadow-2xl hover:scale-110 transition-transform"
           onClick={() => setIsSkyMode(false)}
         >
           CLOSE SKYVIEW
@@ -160,17 +158,15 @@ const MainLayout: React.FC = () => {
         </Routes>
       </div>
 
-      {/* 消息提示 */}
       {notification && (
         <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[4000] w-[90%] max-w-xs pointer-events-none">
           <div className="bg-slate-900/90 backdrop-blur-2xl border border-blue-500/30 p-5 rounded-2xl text-center shadow-[0_20px_50px_rgba(0,0,0,0.5)] animate-bounce">
-            <h3 className="text-blue-300 font-cinzel text-[10px] mb-1 tracking-widest">{notification.title}</h3>
+            <h3 className="text-blue-300 font-serif font-bold text-[10px] mb-1 tracking-widest">{notification.title}</h3>
             <p className="text-white text-sm font-light italic">{notification.msg}</p>
           </div>
         </div>
       )}
 
-      {/* 功能窗口 */}
       {showConfig && <CubeConfigurator configs={state.faceConfigs} onSave={(cfgs) => { setState(prev => ({...prev, faceConfigs: cfgs})); setShowConfig(false); }} onClose={() => setShowConfig(false)} />}
       {showStats && <StatsModal stats={state.faceStats} configs={state.faceConfigs} onClose={() => setShowStats(false)} />}
       {showLibManager && <LibraryManager libraries={state.libraries} onSave={(libs) => { setState(prev => ({...prev, libraries: libs})); setShowLibManager(false); }} onClose={() => setShowLibManager(false)} />}
@@ -179,9 +175,9 @@ const MainLayout: React.FC = () => {
         <div className="modal-v1">
           <div className="modal-content-v1 text-center space-y-6 animate-in zoom-in duration-500">
             <div className="text-blue-400 text-xs tracking-[0.5em] uppercase">New Resonance</div>
-            <h3 className="text-3xl font-cinzel text-white tracking-[0.2em]">{completedConst.name}</h3>
+            <h3 className="text-3xl font-serif text-white tracking-[0.2em]">{completedConst.name}</h3>
             <p className="text-white/70 font-light italic leading-relaxed text-sm">{completedConst.desc}</p>
-            <button onClick={() => setCompletedConst(null)} className="w-full py-4 rounded-xl border border-blue-400/30 text-blue-400 font-cinzel hover:bg-blue-400/10 transition-all">共鸣星光</button>
+            <button onClick={() => setCompletedConst(null)} className="w-full py-4 rounded-xl border border-blue-400/30 text-blue-400 font-serif hover:bg-blue-400/10 transition-all">共鸣星光</button>
           </div>
         </div>
       )}
