@@ -1,0 +1,5 @@
+{
+  "name": "Starry Cube Timer & Action Hub",
+  "description": "A gamified productivity app featuring a 3D cube timer and a customizable action library. Light up stars as you complete tasks!",
+  "requestFramePermissions": []
+}
